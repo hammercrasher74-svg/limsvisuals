@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>limsvisuals Photography</title>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --teal-dark:#4a7c8a;--teal-mid:#6a9dac;--teal-bg:#7aaab8;
+  --navy:#1e3a4a;--navy-mid:#2d5468;--white:#fff;--offwhite:#f0f4f5;
+  --text-dark:#1a2f3a;--text-mid:#2d4a5a;--sidebar-w:280px;
+  --accent:#B5623A;
+}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Inter',sans-serif;font-weight:300;background:var(--teal-bg);color:var(--text-dark);display:flex;overflow:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");pointer-events:none;z-index:0}
+
+/* SIDEBAR */
+#sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);padding:2rem 1.75rem;display:flex;flex-direction:column;z-index:50;background:linear-gradient(180deg,rgba(106,157,172,.18) 0%,rgba(74,124,138,.08) 100%);border-right:1px solid rgba(255,255,255,.12)}
+.sidebar-logo{margin-bottom:2rem;cursor:pointer}
+.sidebar-logo .script{font-family:'Pinyon Script',cursive;font-size:2.6rem;color:var(--navy);line-height:1;display:block}
+.sidebar-logo .sub{font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--navy-mid);font-weight:400;margin-top:.1rem;display:block}
+nav ul{list-style:none}
+nav ul li{margin-bottom:.05rem}
+nav ul li a{font-size:13px;font-weight:400;color:var(--navy);text-decoration:none;display:block;padding:.4rem 0;letter-spacing:.02em;transition:color .2s;cursor:pointer}
+nav ul li a:hover,nav ul li a.active{color:var(--teal-dark);font-weight:500}
+.nav-section-label{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--teal-dark);opacity:.7;margin:.75rem 0 .25rem;padding:0}
+
+/* ADMIN BUTTON */
+.admin-toggle{margin-top:auto;padding-top:1rem;border-top:1px solid rgba(255,255,255,.15)}
+.admin-btn{width:100%;padding:.5rem .75rem;background:rgba(30,58,74,.15);border:1px solid rgba(255,255,255,.2);border-radius:4px;font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);cursor:pointer;transition:background .2s;text-align:left}
+.admin-btn:hover{background:rgba(30,58,74,.3)}
+.admin-btn.active{background:rgba(181,98,58,.2);border-color:rgba(181,98,58,.4);color:#7a3018}
+
+/* MAIN */
+#main{margin-left:var(--sidebar-w);flex:1;height:100vh;overflow-y:auto;position:relative;z-index:1;scroll-behavior:smooth}
+
+/* HERO */
+#page-hero{width:100%;height:100vh;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:3.5rem;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#1a2a35 0%,#2d4a5a 40%,#1e3540 100%);z-index:0}
+.hero-bg::before{content:'';position:absolute;inset:0;background:radial-gradient(circle 120px at 15% 30%,rgba(255,200,100,.22) 0%,transparent 70%),radial-gradient(circle 80px at 80% 20%,rgba(255,180,80,.18) 0%,transparent 70%),radial-gradient(circle 100px at 60% 60%,rgba(255,210,120,.15) 0%,transparent 70%),radial-gradient(circle 60px at 30% 70%,rgba(255,190,90,.12) 0%,transparent 70%),radial-gradient(circle 90px at 90% 70%,rgba(255,200,100,.14) 0%,transparent 70%)}
+.hero-logo{position:relative;z-index:1;text-align:center;margin-bottom:1.5rem}
+.hero-logo .script{font-family:'Pinyon Script',cursive;font-size:5rem;color:#fff;line-height:1;display:block}
+.hero-logo .sub{font-size:11px;letter-spacing:.5em;text-transform:uppercase;color:rgba(255,255,255,.75);font-weight:300;display:block;margin-top:.2rem}
+.hero-socials{position:relative;z-index:1;display:flex;gap:1.5rem;margin-bottom:2rem}
+.hero-socials a{color:rgba(255,255,255,.7);text-decoration:none;font-size:16px;transition:color .2s;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid rgba(255,255,255,.25);border-radius:50%}
+.hero-socials a:hover{color:#fff;border-color:rgba(255,255,255,.6)}
+.hero-categories{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:.8rem;width:100%}
+.hero-cat-btn{background:rgba(74,108,130,.55);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.9);font-family:'Inter',sans-serif;font-size:13px;font-weight:400;letter-spacing:.05em;padding:.6rem 2.5rem;border-radius:6px;cursor:pointer;min-width:200px;transition:background .2s,border-color .2s;backdrop-filter:blur(8px)}
+.hero-cat-btn:hover{background:rgba(100,145,165,.75);border-color:rgba(255,255,255,.45);color:#fff}
+
+/* INNER PAGES */
+.page-inner{display:none;min-height:100vh;padding:3rem 3rem 5rem}
+.page-inner.active{display:block}
+.page-title{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:400;color:var(--navy);text-align:center;margin-bottom:1.5rem}
+.page-desc{font-size:13.5px;color:var(--navy-mid);text-align:center;max-width:680px;margin:0 auto 3rem;line-height:1.85;font-weight:300}
+
+/* ALBUM GRID */
+.album-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
+.album-card{cursor:pointer;position:relative;overflow:hidden;border-radius:4px;aspect-ratio:4/3;background:rgba(255,255,255,.15);transition:transform .3s,box-shadow .3s;border:1px solid rgba(255,255,255,.2)}
+.album-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.album-card-thumb{width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.5rem;color:rgba(255,255,255,.5);font-size:9px;letter-spacing:.15em;text-transform:uppercase;background:#5d8fa0;position:relative;overflow:hidden}
+.album-card-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.album-card-thumb svg{opacity:.3;position:relative;z-index:1}
+.album-card-thumb span{position:relative;z-index:1}
+.album-card:nth-child(2) .album-card-thumb{background:#4f8090}
+.album-card:nth-child(3) .album-card-thumb{background:#6797a8}
+.album-card:nth-child(4) .album-card-thumb{background:#557a8a}
+.album-card:nth-child(5) .album-card-thumb{background:#4e8595}
+.album-card:nth-child(6) .album-card-thumb{background:#628da0}
+.album-card-label{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(20,40,55,.78));padding:1.5rem 1rem .75rem;color:#fff;font-size:13px;font-weight:400;letter-spacing:.04em}
+
+/* PHOTO MASONRY */
+.album-page{display:none;min-height:100vh;padding:2.5rem 3rem 5rem}
+.album-page.active{display:block}
+.album-back{display:inline-flex;align-items:center;gap:.5rem;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--navy-mid);cursor:pointer;margin-bottom:1.5rem;transition:color .2s}
+.album-back:hover{color:var(--navy)}
+.album-page-title{font-family:'Cormorant Garamond',serif;font-size:1.75rem;font-weight:400;color:var(--navy);text-align:center;margin-bottom:2rem}
+.photo-masonry{columns:4;column-gap:6px}
+.photo-masonry-item{break-inside:avoid;margin-bottom:6px;cursor:pointer;overflow:hidden;position:relative}
+.photo-masonry-item:hover img,.photo-masonry-item:hover .photo-tile{transform:scale(1.03);transition:transform .4s}
+.photo-masonry-item img{width:100%;display:block;transition:transform .4s}
+.photo-tile{width:100%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.4rem;color:rgba(255,255,255,.35);font-size:8px;letter-spacing:.15em;text-transform:uppercase;border:1px solid rgba(255,255,255,.12)}
+.photo-masonry-item:nth-child(3n+1) .photo-tile{height:180px}
+.photo-masonry-item:nth-child(3n+2) .photo-tile{height:240px}
+.photo-masonry-item:nth-child(3n) .photo-tile{height:150px}
+.photo-masonry-item:nth-child(5n) .photo-tile{height:200px}
+.photo-masonry-item:nth-child(7n) .photo-tile{height:270px}
+.photo-masonry-item:nth-child(odd) .photo-tile{background:rgba(255,255,255,.14)}
+.photo-masonry-item:nth-child(even) .photo-tile{background:rgba(74,124,138,.22)}
+
+/* PACKAGES PAGE */
+.packages-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem;margin-top:1rem}
+.pkg-card{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:1.75rem 1.5rem;position:relative;backdrop-filter:blur(4px)}
+.pkg-card.featured{border-color:rgba(181,98,58,.5);background:rgba(255,255,255,.28)}
+.pkg-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-size:9px;letter-spacing:.2em;text-transform:uppercase;padding:.25rem .75rem;border-radius:20px;white-space:nowrap}
+.pkg-name{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:400;color:var(--navy);margin-bottom:.25rem}
+.pkg-price{font-size:1.75rem;font-weight:500;color:var(--navy);margin-bottom:1rem}
+.pkg-price span{font-size:13px;font-weight:300;color:var(--navy-mid);margin-left:2px}
+.pkg-features{list-style:none;margin-bottom:1.25rem}
+.pkg-features li{font-size:13px;color:var(--text-mid);padding:.3rem 0;border-bottom:1px solid rgba(255,255,255,.2);display:flex;align-items:center;gap:.5rem}
+.pkg-features li::before{content:'✓';color:var(--teal-dark);font-weight:500;font-size:12px}
+.pkg-enquire{width:100%;padding:.6rem;background:var(--navy);color:#fff;border:none;border-radius:4px;font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.pkg-enquire:hover{background:var(--navy-mid)}
+
+/* CONTACT */
+.simple-page{min-height:60vh;padding:3rem 3rem 5rem}
+.simple-page .page-title{text-align:left;margin-bottom:2rem}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;max-width:700px}
+.contact-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--teal-dark);margin-bottom:.4rem}
+.contact-value{font-size:14px;color:var(--navy);font-weight:400}
+.contact-form{max-width:500px;margin-top:2.5rem}
+.form-group{margin-bottom:1.25rem}
+.form-group label{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--navy-mid);margin-bottom:.4rem}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:.65rem .85rem;background:rgba(255,255,255,.3);border:1px solid rgba(255,255,255,.4);border-radius:4px;font-family:'Inter',sans-serif;font-size:13px;color:var(--navy);outline:none;transition:border-color .2s,background .2s}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.4)}
+.form-group textarea{height:120px;resize:vertical}
+.form-group select option{background:#6a9dac;color:#1e3a4a}
+.btn-submit{background:var(--navy);color:#fff;border:none;padding:.75rem 2rem;font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;border-radius:4px;cursor:pointer;transition:background .2s}
+.btn-submit:hover{background:var(--navy-mid)}
+
+/* TERMS */
+.terms-content{max-width:700px;font-size:13.5px;line-height:1.9;color:var(--navy-mid)}
+.terms-content h3{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:400;color:var(--navy);margin:1.75rem 0 .6rem}
+
+/* LIGHTBOX */
+#lightbox{display:none;position:fixed;inset:0;background:rgba(10,20,28,.95);z-index:200;align-items:center;justify-content:center;flex-direction:column}
+#lightbox.open{display:flex}
+#lightbox-close{position:absolute;top:1.25rem;right:1.75rem;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.4);cursor:pointer;border:none;background:none;font-family:'Inter',sans-serif;transition:color .2s}
+#lightbox-close:hover{color:#fff}
+#lightbox-img-box{max-width:85vw;max-height:80vh;display:flex;align-items:center;justify-content:center}
+#lightbox-img-box img{max-width:100%;max-height:80vh;object-fit:contain}
+#lightbox-img-box .lb-placeholder{width:min(700px,85vw);height:min(500px,70vh);background:rgba(74,124,138,.15);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.2);font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+#lightbox-caption{margin-top:1rem;font-family:'Cormorant Garamond',serif;font-size:1rem;color:rgba(255,255,255,.45);letter-spacing:.05em}
+
+/* ═══════════════ ADMIN PANEL ═══════════════ */
+#admin-panel{display:none;position:fixed;inset:0;z-index:150;background:rgba(10,20,28,.6);align-items:flex-start;justify-content:flex-end}
+#admin-panel.open{display:flex}
+.admin-drawer{width:460px;height:100vh;background:#f0f4f5;overflow-y:auto;box-shadow:-4px 0 30px rgba(0,0,0,.25);display:flex;flex-direction:column}
+.admin-header{background:var(--navy);color:#fff;padding:1.25rem 1.5rem;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.admin-header h3{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:400;letter-spacing:.05em}
+.admin-close{background:none;border:none;color:rgba(255,255,255,.6);font-size:18px;cursor:pointer;transition:color .2s}
+.admin-close:hover{color:#fff}
+.admin-tabs{display:flex;border-bottom:1px solid #ddd;background:#fff;flex-shrink:0}
+.admin-tab{flex:1;padding:.75rem;font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:none;background:none;cursor:pointer;color:#888;transition:color .2s,border-color .2s;border-bottom:2px solid transparent;font-family:'Inter',sans-serif}
+.admin-tab.active{color:var(--navy);border-bottom-color:var(--teal-dark)}
+.admin-body{padding:1.5rem;flex:1}
+.admin-section{display:none}
+.admin-section.active{display:block}
+
+/* Album editor */
+.album-edit-item{background:#fff;border:1px solid #ddd;border-radius:6px;padding:1rem;margin-bottom:.75rem}
+.album-edit-header{display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem}
+.album-edit-header input{flex:1;padding:.4rem .6rem;border:1px solid #ddd;border-radius:4px;font-family:'Inter',sans-serif;font-size:13px;color:var(--navy)}
+.album-edit-header input:focus{outline:none;border-color:var(--teal-dark)}
+.album-thumb-row{display:flex;align-items:center;gap:.75rem}
+.album-thumb-preview{width:60px;height:45px;background:#e8eff2;border:1px solid #ddd;border-radius:4px;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.album-thumb-preview img{width:100%;height:100%;object-fit:cover}
+.album-thumb-preview span{font-size:9px;color:#aaa;letter-spacing:.1em;text-align:center;line-height:1.3;padding:0 4px}
+.upload-btn{display:inline-flex;align-items:center;gap:.4rem;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-dark);border:1px solid var(--teal-dark);padding:.35rem .75rem;border-radius:4px;cursor:pointer;transition:background .2s,color .2s;font-family:'Inter',sans-serif}
+.upload-btn:hover{background:var(--teal-dark);color:#fff}
+.upload-btn input{display:none}
+.add-album-btn{width:100%;padding:.6rem;background:transparent;border:1px dashed rgba(74,124,138,.5);border-radius:6px;color:var(--teal-dark);font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .2s;margin-top:.5rem}
+.add-album-btn:hover{background:rgba(74,124,138,.08)}
+.del-album-btn{background:none;border:none;color:#c0392b;font-size:16px;cursor:pointer;padding:.2rem;opacity:.6;transition:opacity .2s;flex-shrink:0}
+.del-album-btn:hover{opacity:1}
+.cat-section{margin-bottom:1.5rem}
+.cat-section-title{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--teal-dark);margin-bottom:.75rem;padding-bottom:.4rem;border-bottom:1px solid rgba(74,124,138,.2)}
+
+/* Package editor */
+.pkg-edit-item{background:#fff;border:1px solid #ddd;border-radius:6px;padding:1rem;margin-bottom:.75rem;position:relative}
+.pkg-edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:.6rem}
+.pkg-edit-grid input{padding:.4rem .6rem;border:1px solid #ddd;border-radius:4px;font-family:'Inter',sans-serif;font-size:13px;color:var(--navy)}
+.pkg-edit-grid input:focus{outline:none;border-color:var(--teal-dark)}
+.pkg-edit-label{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:#888;margin-bottom:.2rem}
+.pkg-features-edit{width:100%;padding:.5rem .6rem;border:1px solid #ddd;border-radius:4px;font-family:'Inter',sans-serif;font-size:12px;color:var(--navy);height:80px;resize:vertical;margin-bottom:.5rem}
+.pkg-features-edit:focus{outline:none;border-color:var(--teal-dark)}
+.pkg-featured-toggle{display:flex;align-items:center;gap:.5rem;font-size:11px;color:#666;cursor:pointer}
+.pkg-featured-toggle input{cursor:pointer}
+.del-pkg-btn{position:absolute;top:.75rem;right:.75rem;background:none;border:none;color:#c0392b;font-size:14px;cursor:pointer;opacity:.5;transition:opacity .2s}
+.del-pkg-btn:hover{opacity:1}
+.add-pkg-btn{width:100%;padding:.6rem;background:transparent;border:1px dashed rgba(74,124,138,.5);border-radius:6px;color:var(--teal-dark);font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .2s;margin-top:.5rem}
+.add-pkg-btn:hover{background:rgba(74,124,138,.08)}
+
+/* Photo uploader in album */
+.album-photos-edit{margin-top:.75rem}
+.album-photos-edit-title{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#888;margin-bottom:.5rem}
+.photo-upload-area{border:2px dashed rgba(74,124,138,.4);border-radius:6px;padding:1.25rem;text-align:center;cursor:pointer;transition:border-color .2s,background .2s}
+.photo-upload-area:hover{border-color:var(--teal-dark);background:rgba(74,124,138,.05)}
+.photo-upload-area input{display:none}
+.photo-upload-area p{font-size:12px;color:#888;margin-top:.4rem}
+.photo-preview-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+.photo-preview-item{position:relative;width:64px;height:64px;border-radius:4px;overflow:hidden;border:1px solid #ddd}
+.photo-preview-item img{width:100%;height:100%;object-fit:cover}
+.photo-preview-del{position:absolute;top:2px;right:2px;width:16px;height:16px;background:rgba(192,57,43,.85);border:none;border-radius:50%;color:#fff;font-size:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1}
+
+.save-btn{width:100%;padding:.75rem;background:var(--navy);color:#fff;border:none;border-radius:4px;font-family:'Inter',sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .2s;margin-top:1rem}
+.save-btn:hover{background:var(--navy-mid)}
+.save-notice{text-align:center;font-size:11px;color:var(--teal-dark);margin-top:.5rem;opacity:0;transition:opacity .3s}
+.save-notice.show{opacity:1}
+
+#scroll-top{position:fixed;bottom:1.5rem;right:1.5rem;width:36px;height:36px;background:rgba(30,58,74,.7);border:1px solid rgba(255,255,255,.2);border-radius:50%;display:none;align-items:center;justify-content:center;cursor:pointer;z-index:100;transition:background .2s;color:#fff;font-size:16px}
+#scroll-top:hover{background:var(--navy)}
+#scroll-top.visible{display:flex}
+
+@media(max-width:900px){
+  :root{--sidebar-w:0px}
+  #sidebar{transform:translateX(-280px);width:280px;transition:transform .3s}
+  #sidebar.open{transform:translateX(0)}
+  #main{margin-left:0}
+  .photo-masonry{columns:2}
+  .admin-drawer{width:100vw}
+}
+@media(max-width:600px){
+  .photo-masonry{columns:2}
+  .album-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside id="sidebar">
+  <div class="sidebar-logo" onclick="showHero()">
+    <span class="script">limsvisuals</span>
+    <span class="sub">Photography</span>
+  </div>
+  <nav>
+    <ul id="nav-list">
+      <li><a onclick="showHero()" class="active" id="nav-welcome">Welcome</a></li>
+      <li class="nav-section-label">Portfolio</li>
+      <li><a onclick="showCategory('love')" id="nav-love">Capturing Love</a></li>
+      <li><a onclick="showCategory('growth')" id="nav-growth">Capturing Growth</a></li>
+      <li><a onclick="showCategory('events')" id="nav-events">Capturing Events</a></li>
+      <li><a onclick="showCategory('fashion')" id="nav-fashion">Capturing Fashion</a></li>
+      <li><a onclick="showCategory('pets')" id="nav-pets">Capturing Pets</a></li>
+      <li><a onclick="showCategory('product')" id="nav-product">Capturing Product</a></li>
+      <li><a onclick="showCategory('performance')" id="nav-performance">Capturing Performance</a></li>
+      <li class="nav-section-label">Info</li>
+      <li><a onclick="showPage('packages')" id="nav-packages">Packages</a></li>
+      <li><a onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+      <li><a onclick="showPage('terms')" id="nav-terms">Terms &amp; Conditions</a></li>
+    </ul>
+  </nav>
+  <div class="admin-toggle">
+    <button class="admin-btn" id="adminToggleBtn" onclick="toggleAdmin()">⚙ Edit Mode</button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main id="main">
+
+  <!-- HERO -->
+  <div id="page-hero">
+    <div class="hero-bg"></div>
+    <div class="hero-logo">
+      <span class="script">limsvisuals</span>
+      <span class="sub">Photography</span>
+    </div>
+    <div class="hero-socials">
+      <a href="#" title="LinkedIn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+      <a href="#" title="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+      <a href="#" title="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+    </div>
+    <div class="hero-categories" id="hero-cats"></div>
+  </div>
+
+  <!-- CATEGORY PAGES -->
+  <div class="page-inner" id="page-love"><h2 class="page-title" id="title-love"></h2><p class="page-desc" id="desc-love"></p><div class="album-grid" id="albums-love"></div></div>
+  <div class="page-inner" id="page-growth"><h2 class="page-title" id="title-growth"></h2><p class="page-desc" id="desc-growth"></p><div class="album-grid" id="albums-growth"></div></div>
+  <div class="page-inner" id="page-events"><h2 class="page-title" id="title-events"></h2><p class="page-desc" id="desc-events"></p><div class="album-grid" id="albums-events"></div></div>
+  <div class="page-inner" id="page-fashion"><h2 class="page-title" id="title-fashion"></h2><p class="page-desc" id="desc-fashion"></p><div class="album-grid" id="albums-fashion"></div></div>
+  <div class="page-inner" id="page-pets"><h2 class="page-title" id="title-pets"></h2><p class="page-desc" id="desc-pets"></p><div class="album-grid" id="albums-pets"></div></div>
+  <div class="page-inner" id="page-product"><h2 class="page-title" id="title-product"></h2><p class="page-desc" id="desc-product"></p><div class="album-grid" id="albums-product"></div></div>
+  <div class="page-inner" id="page-performance"><h2 class="page-title" id="title-performance"></h2><p class="page-desc" id="desc-performance"></p><div class="album-grid" id="albums-performance"></div></div>
+
+  <!-- ALBUM DETAIL -->
+  <div class="album-page" id="page-album">
+    <div class="album-back" onclick="backToCategory()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      Back
+    </div>
+    <h2 class="album-page-title" id="album-page-title"></h2>
+    <div class="photo-masonry" id="album-photos"></div>
+  </div>
+
+  <!-- PACKAGES -->
+  <div class="page-inner" id="page-packages">
+    <h2 class="page-title">Packages</h2>
+    <p class="page-desc">Choose a package that suits your needs, or reach out for a custom quote.</p>
+    <div class="packages-grid" id="packages-grid"></div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="simple-page page-inner" id="page-contact">
+    <h2 class="page-title">Contact</h2>
+    <div class="contact-grid">
+      <div><p class="contact-label">Email</p><p class="contact-value">hello@limsvisuals.com</p></div>
+      <div><p class="contact-label">Instagram</p><p class="contact-value">@limsvisuals</p></div>
+      <div><p class="contact-label">Based in</p><p class="contact-value">Singapore</p></div>
+      <div><p class="contact-label">Available</p><p class="contact-value">Worldwide</p></div>
+    </div>
+    <div class="contact-form">
+      <div class="form-group"><label>Your Name</label><input type="text" placeholder="Jane & John"></div>
+      <div class="form-group"><label>Email Address</label><input type="email" placeholder="hello@example.com"></div>
+      <div class="form-group"><label>Type of Shoot</label>
+        <select id="contact-cat-select"></select>
+      </div>
+      <div class="form-group"><label>Message</label><textarea placeholder="Tell me about your shoot..."></textarea></div>
+      <button class="btn-submit">Send Message</button>
+    </div>
+  </div>
+
+  <!-- TERMS -->
+  <div class="simple-page page-inner" id="page-terms">
+    <h2 class="page-title">Terms &amp; Conditions</h2>
+    <div class="terms-content">
+      <h3>1. Booking &amp; Deposit</h3><p>A non-refundable deposit of 50% is required to secure your booking date. The remaining balance is due one week before the scheduled shoot. Dates are not confirmed until the deposit is received.</p>
+      <h3>2. Cancellation Policy</h3><p>Cancellations made more than 14 days before the shoot will receive a credit note valid for 12 months. Cancellations within 14 days of the shoot forfeit the deposit.</p>
+      <h3>3. Delivery of Images</h3><p>Edited images are delivered via an online gallery within 4–6 weeks of the shoot date. Raw files are not included or provided.</p>
+      <h3>4. Usage Rights</h3><p>Clients receive a personal usage licence for all delivered images. limsvisuals retains the right to use images in portfolios, social media, and marketing materials.</p>
+      <h3>5. Copyright</h3><p>All images remain the intellectual property of limsvisuals Photography. Copyright is not transferred upon delivery of images.</p>
+      <h3>6. Liability</h3><p>In the unlikely event of equipment failure, liability is limited to a refund of monies paid.</p>
+    </div>
+  </div>
+</main>
+
+<button id="scroll-top" onclick="document.getElementById('main').scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <button id="lightbox-close" onclick="closeLightbox()">Close ✕</button>
+  <div id="lightbox-img-box"><div class="lb-placeholder">Your photo here</div></div>
+  <p id="lightbox-caption"></p>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="admin-panel">
+  <div class="admin-drawer">
+    <div class="admin-header">
+      <h3>Edit Mode</h3>
+      <button class="admin-close" onclick="closeAdmin()">✕</button>
+    </div>
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="switchTab('albums')">Albums</button>
+      <button class="admin-tab" onclick="switchTab('packages')">Packages</button>
+    </div>
+    <div class="admin-body">
+
+      <!-- ALBUMS TAB -->
+      <div class="admin-section active" id="tab-albums">
+        <div id="album-editor"></div>
+        <button class="save-btn" onclick="saveAll()">Save Changes</button>
+        <p class="save-notice" id="save-notice">✓ Changes saved!</p>
+      </div>
+
+      <!-- PACKAGES TAB -->
+      <div class="admin-section" id="tab-packages">
+        <div id="pkg-editor"></div>
+        <button class="add-pkg-btn" onclick="addPackage()">+ Add Package</button>
+        <button class="save-btn" onclick="saveAll()">Save Changes</button>
+        <p class="save-notice" id="save-notice2">✓ Changes saved!</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════ STATE ═══════════════
+const photoIcon = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>`;
+
+const DEFAULT_STATE = {
+  categories: {
+    love:        { label:'Capturing Love',        desc:'Love is not just about saying "I do" — they\'re about weaving memories of love and commitment. From couples, proposals, ceremony to the first dance, each moment is a brushstroke in a couple\'s portrait of love.' },
+    growth:      { label:'Capturing Growth',      desc:'Every milestone, every first, every leap forward — growth is a journey worth remembering. From newborns to graduations, maternity to family portraits, these images mark the beautiful passage of time.' },
+    events:      { label:'Capturing Events',      desc:'Every gathering tells a story. Whether it\'s a corporate milestone, a birthday celebration, or an intimate gathering, events are the moments we bring people together.' },
+    fashion:     { label:'Capturing Fashion',     desc:'Fashion is art in motion. From editorial spreads to brand lookbooks, fashion photography is about expressing identity, culture, and creativity through every frame.' },
+    pets:        { label:'Capturing Pets',        desc:'Our furry companions bring so much joy to our lives. Pet photography is about catching those unscripted moments — the playful pounce, the sleepy curl, the loving gaze.' },
+    product:     { label:'Capturing Product',     desc:'Great product photography doesn\'t just show what something looks like — it tells you how it makes you feel. Precise lighting and thoughtful composition bring products to life.' },
+    performance: { label:'Capturing Performance', desc:'Performance exists in a split second — a dancer mid-leap, a musician lost in sound, an athlete at the peak of their power. These images freeze that electricity.' }
+  },
+  albums: {
+    love:        [{ id:'jr-lynda',title:'JR & Lynda',cover:null,photos:[]},{ id:'alex-mei',title:'Alex & Mei',cover:null,photos:[]},{ id:'sam-priya',title:'Sam & Priya',cover:null,photos:[]},{ id:'tom-claire',title:'Tom & Claire',cover:null,photos:[]}],
+    growth:      [{ id:'newborn',title:'Newborn — 2024',cover:null,photos:[]},{ id:'graduation',title:'NUS Graduation 2024',cover:null,photos:[]},{ id:'maternity',title:'Maternity Series',cover:null,photos:[]}],
+    events:      [{ id:'gala',title:'Charity Gala 2024',cover:null,photos:[]},{ id:'corp-dinner',title:'Corporate Dinner',cover:null,photos:[]},{ id:'birthday',title:'Birthday Celebration',cover:null,photos:[]}],
+    fashion:     [{ id:'editorial',title:'Editorial — Streets',cover:null,photos:[]},{ id:'lookbook',title:'SS25 Lookbook',cover:null,photos:[]},{ id:'campaign',title:'Brand Campaign',cover:null,photos:[]}],
+    pets:        [{ id:'dogs',title:'Dogs of Singapore',cover:null,photos:[]},{ id:'cats',title:'Cat Portraits',cover:null,photos:[]},{ id:'family-pets',title:'Families & Their Pets',cover:null,photos:[]}],
+    product:     [{ id:'jewellery',title:'Jewellery — Still Life',cover:null,photos:[]},{ id:'food',title:'Food & Beverage',cover:null,photos:[]},{ id:'skincare',title:'Skincare Campaign',cover:null,photos:[]}],
+    performance: [{ id:'dance',title:'Dance Recital 2024',cover:null,photos:[]},{ id:'concert',title:'Live Concert — Esplanade',cover:null,photos:[]},{ id:'sports',title:'Sports & Athletics',cover:null,photos:[]}]
+  },
+  packages: [
+    { id:'p1', name:'Essential', price:'$350', duration:'2 hrs', photos:'30 edited photos', features:['2 hour shoot','30 edited images','Online gallery delivery','Personal usage licence'], featured:false },
+    { id:'p2', name:'Classic',   price:'$600', duration:'4 hrs', photos:'60 edited photos', features:['4 hour shoot','60 edited images','Online gallery delivery','1 location','Personal usage licence'], featured:true },
+    { id:'p3', name:'Premium',  price:'$950', duration:'Full day', photos:'100+ edited photos', features:['Full day shoot','100+ edited images','Online gallery delivery','Multiple locations','Rush delivery available','Personal usage licence'], featured:false }
+  ]
+};
+
+// Load from localStorage or use defaults
+function loadState() {
+  try {
+    const saved = localStorage.getItem('limsvisuals_state');
+    if (saved) return JSON.parse(saved);
+  } catch(e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_STATE));
+}
+
+let STATE = loadState();
+let currentCategory = null;
+let currentAlbumId = null;
+
+// ═══════════════ RENDER ═══════════════
+function renderAll() {
+  renderHero();
+  renderCategoryPages();
+  renderPackages();
+  renderContactSelect();
+}
+
+function renderHero() {
+  const heroCats = document.getElementById('hero-cats');
+  heroCats.innerHTML = '';
+  Object.entries(STATE.categories).forEach(([key, cat]) => {
+    const btn = document.createElement('button');
+    btn.className = 'hero-cat-btn';
+    btn.textContent = cat.label;
+    btn.onclick = () => showCategory(key);
+    heroCats.appendChild(btn);
+  });
+}
+
+function renderCategoryPages() {
+  Object.entries(STATE.categories).forEach(([key, cat]) => {
+    const titleEl = document.getElementById('title-' + key);
+    const descEl  = document.getElementById('desc-' + key);
+    const gridEl  = document.getElementById('albums-' + key);
+    if (titleEl) titleEl.textContent = cat.label;
+    if (descEl)  descEl.textContent  = cat.desc;
+    if (gridEl) {
+      gridEl.innerHTML = '';
+      (STATE.albums[key] || []).forEach(album => {
+        const card = document.createElement('div');
+        card.className = 'album-card';
+        card.onclick = () => showAlbum(key, album.id);
+        card.innerHTML = `
+          <div class="album-card-thumb">
+            ${album.cover ? `<img src="${album.cover}" alt="${album.title}">` : photoIcon + `<span>No cover yet</span>`}
+          </div>
+          <div class="album-card-label">${album.title}</div>`;
+        gridEl.appendChild(card);
+      });
+    }
+  });
+  // update sidebar nav labels
+  Object.entries(STATE.categories).forEach(([key, cat]) => {
+    const el = document.getElementById('nav-' + key);
+    if (el) el.textContent = cat.label;
+  });
+}
+
+function renderPackages() {
+  const grid = document.getElementById('packages-grid');
+  grid.innerHTML = '';
+  STATE.packages.forEach(pkg => {
+    const card = document.createElement('div');
+    card.className = 'pkg-card' + (pkg.featured ? ' featured' : '');
+    const featsList = pkg.features.map(f => `<li>${f}</li>`).join('');
+    card.innerHTML = `
+      ${pkg.featured ? '<div class="pkg-badge">Most Popular</div>' : ''}
+      <div class="pkg-name">${pkg.name}</div>
+      <div class="pkg-price">${pkg.price}<span>/ session</span></div>
+      <ul class="pkg-features">${featsList}</ul>
+      <button class="pkg-enquire" onclick="showPage('contact')">Enquire Now</button>`;
+    grid.appendChild(card);
+  });
+}
+
+function renderContactSelect() {
+  const sel = document.getElementById('contact-cat-select');
+  if (!sel) return;
+  sel.innerHTML = Object.values(STATE.categories).map(c => `<option>${c.label}</option>`).join('');
+}
+
+// ═══════════════ NAVIGATION ═══════════════
+function hideAll() {
+  document.getElementById('page-hero').style.display = 'none';
+  document.querySelectorAll('.page-inner, .album-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('#nav-list a').forEach(a => a.classList.remove('active'));
+}
+
+function showHero() {
+  hideAll();
+  document.getElementById('page-hero').style.display = 'flex';
+  document.getElementById('nav-welcome').classList.add('active');
+  document.getElementById('main').scrollTo({top:0,behavior:'smooth'});
+}
+
+function showCategory(key) {
+  hideAll();
+  currentCategory = key;
+  const page = document.getElementById('page-' + key);
+  if (page) page.classList.add('active');
+  const navEl = document.getElementById('nav-' + key);
+  if (navEl) navEl.classList.add('active');
+  document.getElementById('main').scrollTo({top:0,behavior:'smooth'});
+}
+
+function showPage(id) {
+  hideAll();
+  const page = document.getElementById('page-' + id);
+  if (page) page.classList.add('active');
+  const navEl = document.getElementById('nav-' + id);
+  if (navEl) navEl.classList.add('active');
+  document.getElementById('main').scrollTo({top:0,behavior:'smooth'});
+}
+
+function showAlbum(catKey, albumId) {
+  hideAll();
+  currentCategory = catKey;
+  currentAlbumId = albumId;
+  const album = (STATE.albums[catKey] || []).find(a => a.id === albumId);
+  if (!album) return;
+  document.getElementById('album-page-title').textContent = album.title;
+  const grid = document.getElementById('album-photos');
+  grid.innerHTML = '';
+  if (album.photos && album.photos.length > 0) {
+    album.photos.forEach((src, i) => {
+      const item = document.createElement('div');
+      item.className = 'photo-masonry-item';
+      item.onclick = () => openLightbox(src, album.title + ' — ' + (i+1));
+      item.innerHTML = `<img src="${src}" alt="Photo ${i+1}" loading="lazy">`;
+      grid.appendChild(item);
+    });
+  } else {
+    for (let i = 0; i < 9; i++) {
+      const item = document.createElement('div');
+      item.className = 'photo-masonry-item';
+      item.innerHTML = `<div class="photo-tile">${photoIcon}<span>Add photos in Edit Mode</span></div>`;
+      grid.appendChild(item);
+    }
+  }
+  document.getElementById('page-album').classList.add('active');
+  document.getElementById('main').scrollTo({top:0,behavior:'smooth'});
+}
+
+function backToCategory() {
+  if (currentCategory) showCategory(currentCategory);
+  else showHero();
+}
+
+// ═══════════════ LIGHTBOX ═══════════════
+function openLightbox(src, caption) {
+  const box = document.getElementById('lightbox-img-box');
+  if (src) {
+    box.innerHTML = `<img src="${src}" alt="${caption}">`;
+  } else {
+    box.innerHTML = `<div class="lb-placeholder">Your photo here</div>`;
+  }
+  document.getElementById('lightbox-caption').textContent = caption || '';
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('lightbox').addEventListener('click', function(e) { if (e.target === this) closeLightbox(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeLightbox(); closeAdmin(); } });
+
+// ═══════════════ ADMIN ═══════════════
+function toggleAdmin() {
+  const panel = document.getElementById('admin-panel');
+  const btn = document.getElementById('adminToggleBtn');
+  if (panel.classList.contains('open')) {
+    closeAdmin();
+  } else {
+    panel.classList.add('open');
+    btn.classList.add('active');
+    btn.textContent = '✕ Close Editor';
+    buildAlbumEditor();
+    buildPackageEditor();
+  }
+}
+
+function closeAdmin() {
+  document.getElementById('admin-panel').classList.remove('open');
+  const btn = document.getElementById('adminToggleBtn');
+  btn.classList.remove('active');
+  btn.textContent = '⚙ Edit Mode';
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.admin-tab').forEach((t,i) => t.classList.toggle('active', ['albums','packages'][i] === tab));
+  document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+}
+
+// ─── ALBUM EDITOR ───
+function buildAlbumEditor() {
+  const editor = document.getElementById('album-editor');
+  editor.innerHTML = '';
+  Object.entries(STATE.categories).forEach(([key, cat]) => {
+    const section = document.createElement('div');
+    section.className = 'cat-section';
+    section.innerHTML = `<div class="cat-section-title">${cat.label}</div>`;
+
+    // Category label editor
+    const catNameRow = document.createElement('div');
+    catNameRow.style = 'display:flex;gap:.5rem;align-items:center;margin-bottom:.75rem';
+    catNameRow.innerHTML = `
+      <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#888;width:80px;flex-shrink:0">Page title</div>
+      <input value="${cat.label}" data-cat="${key}" data-field="label" style="flex:1;padding:.35rem .6rem;border:1px solid #ddd;border-radius:4px;font-family:Inter,sans-serif;font-size:13px;color:var(--navy)" oninput="updateCatLabel(this)">`;
+    section.appendChild(catNameRow);
+
+    // Albums
+    (STATE.albums[key] || []).forEach((album, idx) => {
+      const item = document.createElement('div');
+      item.className = 'album-edit-item';
+      item.dataset.cat = key;
+      item.dataset.idx = idx;
+
+      const photoPreviews = (album.photos || []).map((src, pi) =>
+        `<div class="photo-preview-item">
+          <img src="${src}">
+          <button class="photo-preview-del" onclick="removePhoto('${key}',${idx},${pi})">✕</button>
+        </div>`
+      ).join('');
+
+      item.innerHTML = `
+        <div class="album-edit-header">
+          <input value="${album.title}" placeholder="Album name" oninput="updateAlbumTitle('${key}',${idx},this.value)" style="flex:1;padding:.4rem .6rem;border:1px solid #ddd;border-radius:4px;font-family:Inter,sans-serif;font-size:13px;color:var(--navy)">
+          <button class="del-album-btn" onclick="deleteAlbum('${key}',${idx})">🗑</button>
+        </div>
+        <div class="album-thumb-row">
+          <div class="album-thumb-preview" id="thumb-${key}-${idx}">
+            ${album.cover ? `<img src="${album.cover}">` : `<span>No cover</span>`}
+          </div>
+          <label class="upload-btn">
+            📷 Set Cover
+            <input type="file" accept="image/*" onchange="uploadCover('${key}',${idx},this)">
+          </label>
+        </div>
+        <div class="album-photos-edit">
+          <div class="album-photos-edit-title">Photos in this album</div>
+          <label class="photo-upload-area">
+            <input type="file" accept="image/*" multiple onchange="uploadPhotos('${key}',${idx},this)">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <p>Click to upload photos</p>
+          </label>
+          <div class="photo-preview-row" id="previews-${key}-${idx}">${photoPreviews}</div>
+        </div>`;
+      section.appendChild(item);
+    });
+
+    const addBtn = document.createElement('button');
+    addBtn.className = 'add-album-btn';
+    addBtn.textContent = '+ Add Album';
+    addBtn.onclick = () => addAlbum(key);
+    section.appendChild(addBtn);
+    editor.appendChild(section);
+  });
+}
+
+function updateCatLabel(input) {
+  const key = input.dataset.cat;
+  STATE.categories[key].label = input.value;
+}
+
+function updateAlbumTitle(cat, idx, val) {
+  STATE.albums[cat][idx].title = val;
+}
+
+function deleteAlbum(cat, idx) {
+  if (!confirm('Delete this album?')) return;
+  STATE.albums[cat].splice(idx, 1);
+  buildAlbumEditor();
+}
+
+function addAlbum(cat) {
+  const id = 'album-' + Date.now();
+  STATE.albums[cat].push({ id, title:'New Album', cover:null, photos:[] });
+  buildAlbumEditor();
+}
+
+function uploadCover(cat, idx, input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    STATE.albums[cat][idx].cover = e.target.result;
+    const prev = document.getElementById('thumb-' + cat + '-' + idx);
+    if (prev) prev.innerHTML = `<img src="${e.target.result}" style="width:100%;height:100%;object-fit:cover">`;
+  };
+  reader.readAsDataURL(file);
+}
+
+function uploadPhotos(cat, idx, input) {
+  const files = Array.from(input.files);
+  const previewRow = document.getElementById('previews-' + cat + '-' + idx);
+  files.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const src = e.target.result;
+      if (!STATE.albums[cat][idx].photos) STATE.albums[cat][idx].photos = [];
+      const pi = STATE.albums[cat][idx].photos.length;
+      STATE.albums[cat][idx].photos.push(src);
+      if (previewRow) {
+        const div = document.createElement('div');
+        div.className = 'photo-preview-item';
+        div.id = 'prev-' + cat + '-' + idx + '-' + pi;
+        div.innerHTML = `<img src="${src}"><button class="photo-preview-del" onclick="removePhoto('${cat}',${idx},${pi})">✕</button>`;
+        previewRow.appendChild(div);
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function removePhoto(cat, idx, pi) {
+  STATE.albums[cat][idx].photos.splice(pi, 1);
+  buildAlbumEditor();
+}
+
+// ─── PACKAGE EDITOR ───
+function buildPackageEditor() {
+  const editor = document.getElementById('pkg-editor');
+  editor.innerHTML = '';
+  STATE.packages.forEach((pkg, i) => {
+    const item = document.createElement('div');
+    item.className = 'pkg-edit-item';
+    item.innerHTML = `
+      <button class="del-pkg-btn" onclick="deletePackage(${i})">🗑</button>
+      <div class="pkg-edit-grid">
+        <div>
+          <div class="pkg-edit-label">Package Name</div>
+          <input value="${pkg.name}" oninput="STATE.packages[${i}].name=this.value" placeholder="e.g. Essential">
+        </div>
+        <div>
+          <div class="pkg-edit-label">Price</div>
+          <input value="${pkg.price}" oninput="STATE.packages[${i}].price=this.value" placeholder="e.g. $350">
+        </div>
+      </div>
+      <div class="pkg-edit-label">What's Included (one per line)</div>
+      <textarea class="pkg-features-edit" oninput="updatePkgFeatures(${i},this.value)" placeholder="2 hour shoot&#10;30 edited images&#10;Online gallery">${pkg.features.join('\n')}</textarea>
+      <label class="pkg-featured-toggle">
+        <input type="checkbox" ${pkg.featured?'checked':''} onchange="STATE.packages[${i}].featured=this.checked">
+        Mark as "Most Popular"
+      </label>`;
+    editor.appendChild(item);
+  });
+}
+
+function updatePkgFeatures(i, val) {
+  STATE.packages[i].features = val.split('\n').filter(l => l.trim());
+}
+
+function deletePackage(i) {
+  if (!confirm('Delete this package?')) return;
+  STATE.packages.splice(i, 1);
+  buildPackageEditor();
+}
+
+function addPackage() {
+  STATE.packages.push({ id:'p'+Date.now(), name:'New Package', price:'$0', features:['Feature 1'], featured:false });
+  buildPackageEditor();
+}
+
+// ─── SAVE ───
+function saveAll() {
+  try { localStorage.setItem('limsvisuals_state', JSON.stringify(STATE)); } catch(e) {}
+  renderAll();
+  ['save-notice','save-notice2'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2500); }
+  });
+}
+
+// ═══════════════ SCROLL TOP ═══════════════
+document.getElementById('main').addEventListener('scroll', function() {
+  document.getElementById('scroll-top').classList.toggle('visible', this.scrollTop > 300);
+});
+
+// ═══════════════ INIT ═══════════════
+renderAll();
+showHero();
+</script>
+</body>
+</html>
